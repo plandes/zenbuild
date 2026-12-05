@@ -102,6 +102,11 @@ docdeploy:		pydocdeploy
 .PHONY:			gitdocdeploy
 gitdocdeploy:		pygitdocdeploy
 
-# deploy (needs PROJ_MODULES=python/deploy)
+# compile and deploy the wheel to pypi
 .PHONY:			deploy
 deploy:			pydeploy
+
+# clean everything, remove pixi environment, and checkout git (careful!)
+.PHONY:			reset
+reset:			varporize
+			git checkout .

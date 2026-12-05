@@ -38,7 +38,7 @@ cleanall:		$(CLEAN_ALL_DEPS)
 				rm -fr $(ADD_CLEAN_ALL) ; \
 			fi
 
-# very dangerous clean
+# clean everything, remove pixi environment (careful!)
 .PHONY:			vaporize
 vaporize:		$(VAPORIZE_DEPS)
 			@if [ ! -z "$(ADD_VAPORIZE)" ] ; then \
