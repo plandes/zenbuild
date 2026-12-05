@@ -108,5 +108,5 @@ deploy:			pydeploy
 
 # clean everything, remove pixi environment, and checkout git (careful!)
 .PHONY:			reset
-reset:			varporize
+reset:			vaporize
 			git checkout .
