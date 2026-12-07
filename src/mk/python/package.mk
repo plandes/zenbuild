@@ -54,6 +54,7 @@ pywheel:		$(PY_WHEEL_FILE)
 .PHONY:			pyinstallwheel
 pyinstallwheel:		clean $(PY_WHEEL_FILE)
 			$(PY_PKG_PIP_BIN) install $(PY_WHEEL_FILE)
+# install the wheel and run install hook targets (i.e. program links)
 .PHONY:			pyinstall
 pyinstall:		pyinstallwheel $(PY_WH_INSTALL_DEPS)
 
@@ -61,6 +62,7 @@ pyinstall:		pyinstallwheel $(PY_WH_INSTALL_DEPS)
 .PHONY:			pyuninstallwheel
 pyuninstallwheel:
 			$(PY_PKG_PIP_BIN) uninstall -y $(PY_WHEEL_FILE)
+# uninstall the wheel and run uninstall hook targets
 .PHONY:			pyuninstall
 pyuninstall:		pyuninstallwheel $(PY_WH_UNINSTALL_DEPS)
 

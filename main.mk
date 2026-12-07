@@ -70,12 +70,21 @@ include $(PROJ_MKS)
 # print help for this build process
 .PHONY:	help
 help:
-	@$(MKDOC_BIN) --filter '^makefile|(?:zenbuild\/src\/(?:proj|mk\/clean))'
+	@ if [ ! -x "$(MKDOC_BIN)" ] ; then \
+		echo "make: mkdoc program not found: $(MKDOC_BIN)" > /dev/stderr ; \
+		echo "make: install the Python util environment that provides mkdoc" > /dev/stderr ; \
+		exit 1 ; \
+	fi ; \
+	$(MKDOC_BIN) --filter '^makefile|(?:zenbuild\/src\/(?:proj|mk\/clean))'
 
 # print all targets for this build process
 .PHONY:	helpall
 helpall:
-	@$(MKDOC_BIN)
+	@ if [ ! -x "$(MKDOC_BIN)" ] ; then \
+		echo "make: mkdoc program not found: $(MKDOC_BIN)" > /dev/stderr ; \
+		exit 1 ; \
+	fi ; \
+	$(MKDOC_BIN)
 
 # print build information
 .PHONY:	info
